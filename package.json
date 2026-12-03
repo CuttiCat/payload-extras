@@ -1,0 +1,69 @@
+{
+  "name": "@cutticat/payload-extras",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "1.0.0",
+  "description": "Helpers for Payload CMS: relationship ids and documents, upload MIME types and images, KV store batches and run-once tasks",
+  "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "https://gitflic.ru/project/cutticat-npm/payload-extras"
+  },
+  "homepage": "https://cutticat.com",
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "relationship",
+    "upload",
+    "media",
+    "mime",
+    "kv",
+    "seed",
+    "cutticat"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "imports": {
+    "#/*": "./lib/*"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:fix:unsafe": "biome check --write --unsafe .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "build": "tsc -p ./tsconfig.build.json && tsdown",
+    "test": "tsc && node --test \"./tests/**/*.test.ts\"",
+    "test:watch": "node --test --watch \"./tests/**/*.test.ts\"",
+    "test:coverage": "node --test --experimental-test-coverage \"./tests/**/*.test.ts\"",
+    "prepack": "md-url-map pack",
+    "postpack": "md-url-map restore"
+  },
+  "dependencies": {
+    "@cutticat/types": "^2.2.0",
+    "mime": "^4.1.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.7",
+    "@cutticat/md-url-map": "^2.1.0",
+    "@types/node": "^24.19.2",
+    "payload": "3.93.0",
+    "tsdown": "0.23.7",
+    "typescript": "^7.0.2"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "payload": ">=3.80.0 <4.0.0"
+  }
+}
