@@ -42,6 +42,7 @@ output in `dist/`. `payload` is a peer dependency used for types only; runtime d
   - `.editorconfig`
   - `.gitignore`
   - `.gitattributes`
+  - `.husky/` — git hooks (`pre-commit`, `pre-push`), installed by `pnpm install`
   - `.vscode/`
     - `settings.json` — shared editor settings
     - `extensions.json` — recommended VS Code extensions
