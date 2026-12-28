@@ -64,7 +64,8 @@ output in `dist/`. `payload` is a peer dependency used for types only; runtime d
   ESM + `.d.ts`
 - **package.json** `sideEffects: false` — together with `unbundle`, lets an app bundler drop
   `media.js` and the `mime` table when only the relationship helpers are imported
-- **biome.json** — lint and format (Markdown formatter off)
+- **biome.json** — lint, format and import order (Markdown formatter off); the rules it
+  enforces are listed in [STYLE_GUIDE.md](STYLE_GUIDE.md#checked-by-tools)
 - **pnpm-workspace.yaml** — pnpm settings: the build script of `esbuild` (from `payload`) and
   tsdown agent skills are denied; `@cutticat/*` skips the one-day `minimumReleaseAge` delay,
   since our own CI publishes it
